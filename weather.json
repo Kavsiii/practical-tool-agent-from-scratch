@@ -1,0 +1,6 @@
+{
+  "Bengaluru": {"temperature_c": 24, "conditions": "partly cloudy"},
+  "Chennai": {"temperature_c": 30, "conditions": "sunny"},
+  "Mumbai": {"temperature_c": 28, "conditions": "light rain"},
+  "New Delhi": {"temperature_c": 19, "conditions": "clear"}
+}
