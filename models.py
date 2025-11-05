@@ -25,5 +25,5 @@ async def fixture_model(messages):
             ][:1]
         if cities:
             return {"action": "tool", "name": "get_weather", "arguments": {"location": cities[0]}}, 0, 0
-        status = "clarify" if re.search(r"\b(where|like|weather|temperature)\??$", question) else "unsupported"
+        status = "unsupported" if re.search(r"\b(in|at|for)\s+[a-z]", question) else "clarify"
     return {"action": "final", "status": status}, 0, 0
