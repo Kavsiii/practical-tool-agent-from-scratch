@@ -34,7 +34,7 @@ def validate_final(decision, observation):
     status = decision.get("status")
     if status == "weather" and observation is not None and decision.get("weather") == observation:
         return status, format_weather(observation)
-    if status in REPLIES and observation is None and decision.get("weather") is None:
+    if isinstance(status, str) and status in REPLIES and observation is None and decision.get("weather") is None:
         return status, REPLIES[status]
     raise ValueError("Final answer did not match the weather observation.")
 
