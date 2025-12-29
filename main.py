@@ -28,6 +28,7 @@ async def main(args):
             results.append(passed)
             report = asdict(result) | {"question": question, "correct": passed}
             if args.rates:
+                # TODO: Count cached input separately if we need billed cost.
                 report["estimated_usd"] = (
                     result.input_tokens * args.rates[0] + result.output_tokens * args.rates[1]
                 ) / 1_000_000
